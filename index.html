@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Environmental Studies — Interactive Study Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">EVS</div>
+        <div>
+          <h1>Environmental Studies</h1>
+          <span>Course Study Portal</span>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-header">
+          <span>Study Progress</span>
+          <strong id="overall-progress-text">0%</strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="overall-progress-fill"></div>
+        </div>
+      </div>
+
+      <nav class="nav-tree" aria-label="Course Modules">
+        <div class="nav-module">
+          <button class="module-toggle active" data-target="mod-1-list">
+            <span class="mod-num">1</span>
+            <span class="mod-title">Introduction to Environment</span>
+            <span class="chevron">▾</span>
+          </button>
+          <ul class="subtopic-list open" id="mod-1-list">
+            <li><a href="#ch1-earth" class="nav-link active" data-section="ch1-earth">Lecture 1: Earth</a></li>
+            <li><a href="#ch1-ecology" class="nav-link" data-section="ch1-ecology">Ecology</a></li>
+            <li><a href="#ch1-ecosystem" class="nav-link" data-section="ch1-ecosystem">Ecosystem &amp; Its Functions</a></li>
+            <li><a href="#ch1-balanced" class="nav-link" data-section="ch1-balanced">Balanced Ecosystem</a></li>
+            <li><a href="#ch1-eia" class="nav-link" data-section="ch1-eia">Environmental Impact Assessment (EIA)</a></li>
+            <li><a href="#ch1-human" class="nav-link" data-section="ch1-human">Human Activities &amp; Environment</a></li>
+            <li><a href="#ch1-sdg" class="nav-link" data-section="ch1-sdg">Sustainable Development Goals (SDG)</a></li>
+            <li><a href="#quiz-mod-1" class="nav-link quiz-nav" data-section="quiz-mod-1">📝 Module 01 Quiz (15 Qs)</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-module">
+          <button class="module-toggle active" data-target="mod-2-list">
+            <span class="mod-num">2</span>
+            <span class="mod-title">Natural Resources</span>
+            <span class="chevron">▾</span>
+          </button>
+          <ul class="subtopic-list open" id="mod-2-list">
+            <li><a href="#ch2-natural" class="nav-link" data-section="ch2-natural">Natural Resource Overview</a></li>
+            <li><a href="#ch2-water" class="nav-link" data-section="ch2-water">Water Resource</a></li>
+            <li><a href="#ch2-mineral" class="nav-link" data-section="ch2-mineral">Mineral Resource</a></li>
+            <li><a href="#ch2-forest" class="nav-link" data-section="ch2-forest">Forest Resource</a></li>
+            <li><a href="#quiz-mod-2" class="nav-link quiz-nav" data-section="quiz-mod-2">📝 Module 02 Quiz (15 Qs)</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-module">
+          <button class="module-toggle active" data-target="mod-3-list">
+            <span class="mod-num">3</span>
+            <span class="mod-title">Energy Resources</span>
+            <span class="chevron">▾</span>
+          </button>
+          <ul class="subtopic-list open" id="mod-3-list">
+            <li><a href="#ch3-energy" class="nav-link" data-section="ch3-energy">Energy &amp; Overview</a></li>
+            <li><a href="#ch3-classification" class="nav-link" data-section="ch3-classification">Classification of Energy (Renewable)</a></li>
+            <li><a href="#ch3-nonrenewable" class="nav-link" data-section="ch3-nonrenewable">Non-Renewable &amp; Alternative Energy</a></li>
+            <li><a href="#quiz-mod-3" class="nav-link quiz-nav" data-section="quiz-mod-3">📝 Module 03 Quiz (15 Qs)</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-final">
+          <a href="#final-quiz-section" class="final-quiz-btn" data-section="final-quiz-section">
+            🎯 Final 25-Question Shuffle Quiz
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Study Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">☰ Modules</button>
+        <div class="search-box">
+          <input type="text" id="topic-search" placeholder="Search concepts, definitions, laws, or cycles..." />
+        </div>
+        <div class="topbar-actions">
+          <button class="btn-outline" id="expand-all-btn">Collapse/Expand All</button>
+        </div>
+      </header>
+
+      <div class="hero-banner">
+        <span class="pill">Modules 1 – 3 Complete Study Guide</span>
+        <h2>Environmental Studies: Core Concepts &amp; Practice</h2>
+        <p>Structured notes covering Introduction to Environment, Natural Resources, and Energy Resources—complete with chapter checkpoints and a 25-question randomized mastery quiz.</p>
+      </div>
+
+      <!-- ==================== CHAPTER 1 ==================== -->
+      <section class="chapter-block" id="chapter-1">
+        <div class="chapter-header">
+          <span class="chapter-tag">Module 01</span>
+          <h2>1. Introduction to Environment</h2>
+          <p>Covers the fundamental structure of the Earth, ecosystems, human impacts, EIA, and sustainable development.</p>
+        </div>
+
+        <article class="lesson-card" id="ch1-earth">
+          <div class="lesson-top">
+            <span class="lesson-badge">Lesson 1.1</span>
+            <label class="complete-check"><input type="checkbox" class="lesson-done-cb" data-id="1.1" /> Mark Complete</label>
+          </div>
+          <h3>Lecture 1: Earth &amp; Environment Fundamentals</h3>
+          <p><strong>Environment</strong> refers to the aggregate of conditions or surroundings in which living beings (humans, animals, plants) live or survive and non-living things exist. It comprises interacting systems of physical, chemical, biological, and cultural elements.</p>
+          <div class="grid-3">
+            <div class="info-box">
+              <h4>Physical Elements</h4>
+              <p>Space, landforms, water-bodies, climate, soils, rocks, and minerals that determine the character and opportunities of human habitat.</p>
+            </div>
+            <div class="info-box">
+              <h4>Biological Elements</h4>
+              <p>Plants, animals, micro-organisms, and human beings forming the living community.</p>
+            </div>
+            <div class="info-box">
+              <h4>Cultural Elements</h4>
+              <p>Economic, social, and political conditions—largely man-made features shaping human-nature interaction.</p>
+            </div>
+          </div>
+
+          <h4>Four Spheres of the Earth System</h4>
+          <ul>
+            <li><strong>Atmosphere:</strong> The protective blanket of gases surrounding Earth (primarily Nitrogen and Oxygen, with Argon, CO₂, and trace gases &lt;1%). Divided into 5 layers:
+              <ul>
+                <li><em>Troposphere (0–12 km; up to 18 km at equator):</em> Closest to Earth; contains water vapor, clouds, and dust; all weather phenomena occur here. Separated from Stratosphere by <strong>Tropopause</strong>.</li>
+                <li><em>Stratosphere (12–50 km):</em> Contains the <strong>Ozone (O₃) Layer</strong> which absorbs harmful UV rays; temperature rises with altitude. Separated by <strong>Stratopause</strong>.</li>
+                <li><em>Mesosphere (50–80 km):</em> Temperature decreases with altitude. Separated by <strong>Mesopause</strong>.</li>
+                <li><em>Thermosphere (80–700 km):</em> Lower region (80–550 km) is the <strong>Ionosphere</strong> containing ions; temperature rises with altitude. Separated by <strong>Thermopause</strong>.</li>
+                <li><em>Exosphere (700–10,000 km):</em> Outermost layer merging into solar wind; contains helium, hydrogen, etc.; satellites orbit here and auroras occur near its base.</li>
+              </ul>
+            </li>
+            <li><strong>Hydrosphere:</strong> All water resources—oceans, seas, lakes, rivers, reservoirs, icecaps, glaciers, and groundwater (connected via evaporation, transpiration, condensation, precipitation, and infiltration).</li>
+            <li><strong>Lithosphere:</strong> Rigid outer shell of solid Earth (crust + uppermost solid mantle, 0–100 km thick) containing minerals and soil.</li>
+            <li><strong>Biosphere:</strong> Shallow life-bearing interface where atmosphere, hydrosphere, and lithosphere meet and interact with living organisms.</li>
+          </ul>
+
+          <h4>Internal Structure of the Earth</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>Volume / Mass</th>
+                  <th>Thickness / Depth</th>
+                  <th>Key Composition &amp; Properties</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Crust (Sial)</strong></td>
+                  <td>~1% of volume</td>
+                  <td>Continental: 30–50 km<br>Oceanic: 5–10 km</td>
+                  <td>Oxygen (46.6%), Silicon (27.7%), Aluminum (8.1%). Continental = granite (density 2.7); Oceanic = basalt (density 3.0).</td>
+                </tr>
+                <tr>
+                  <td><strong>Mantle</strong></td>
+                  <td>~83% volume, 65% mass</td>
+                  <td>~2,885 km thick</td>
+                  <td>Density ~3.4 g/cm³. Upper plastic layer is the <strong>Asthenosphere</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Core (Nife)</strong></td>
+                  <td>~16% volume, 30% mass</td>
+                  <td>~3,400 km thick (to 6,378 km)</td>
+                  <td>Nickel &amp; Iron (Ferrous). <strong>Outer Core:</strong> molten liquid; <strong>Inner Core:</strong> solid (density ~13 g/cm³).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="lesson-card" id="ch1-ecology">
+          <div class="lesson-top">
+            <span class="lesson-badge">Lesson 1.2</span>
+            <label class="complete-check"><input type="checkbox" class="lesson-done-cb" data-id="1.2" /> Mark Complete</label>
+          </div>
+          <h3>Ecology</h3>
+          <p><strong>Ecology</strong> is the scientific study of the relationships and interactions between living organisms (biotic) and their physical surroundings (abiotic). Environmental Studies relies heavily on ecology alongside biochemistry, toxicology, geology, meteorology, and sociology to evaluate how human actions affect natural systems.</p>
+          <div class="callout">
+            <strong>Why Environmental Studies &amp; Ecology Matter:</strong> Prior to industrialization and exponential population growth, nature naturally replenished limited resource losses. Modern human activity has impaired nature's regenerative capacity, making biodiversity conservation, ecological balance, environmental law, and recycling essential.
+          </div>
+        </article>
+
+        <article class="lesson-card" id="ch1-ecosystem">
+          <div class="lesson-top">
+            <span class="lesson-badge">Lesson 1.3</span>
+            <label class="complete-check"><input type="checkbox" class="lesson-done-cb" data-id="1.3" /> Mark Complete</label>
+          </div>
+          <h3>Ecosystem and Its Functions</h3>
+          <p>An <strong>ecosystem</strong> is a self-contained functional unit where a living community (plants, animals, microorganisms) interacts with its non-living physical environment (soil, air, water) so that energy flow creates defined trophic structures, biotic diversity, and material cycles.</p>
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>Classification of Ecosystems</h4>
+              <ul>
+                <li><strong>Natural Ecosystems:</strong>
+                  <ul>
+                    <li><em>Aquatic:</em> Marine (oceans/seas) and Freshwater (rivers, lakes, wetlands).</li>
+                    <li><em>Terrestrial:</em> Forest, Desert, Grassland, and Mountain.</li>
+                  </ul>
+                </li>
+                <li><strong>Artificial Ecosystems:</strong> Man-modified systems such as artificial lakes, reservoirs, agricultural fields, townships, and cities.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>Trophic Structure &amp; Functions</h4>
+              <ul>
+                <li><strong>Producers (Autotrophs):</strong> Plants/algae that convert solar energy into organic matter via photosynthesis (1st trophic level).</li>
+                <li><strong>Consumers (Heterotrophs):</strong> Herbivores (primary consumers, 2nd level), Carnivores (secondary/tertiary consumers).</li>
+                <li><strong>Decomposers (Recyclers):</strong> Bacteria, fungi, worms, and insects that break down dead organic matter, returning mineral nutrients to the soil.</li>
+              </ul>
+            </div>
+          </div>
+          <p><strong>Energy vs. Nutrient Flow:</strong> <strong>Energy flow is unidirectional</strong> (Sun → Producers → Consumers → Decomposers, with metabolic heat lost at every step; hence the pyramid of energy is always <strong>upright</strong>). In contrast, <strong>nutrients cycle</strong> continuously between biotic organisms and the inorganic nutrient pool.</p>
+        </article>
+
+        <article class="lesson-card" id="ch1-balanced">
+          <div class="lesson-top">
+            <span class="lesson-badge">Lesson 1.4</span>
+            <label class="complete-check"><input type="checkbox" class="lesson-done-cb" data-id="1.4" /> Mark Complete</label>
+          </div>
+          <h3>Balanced Ecosystem</h3>
+          <p>A <strong>balanced ecosystem</strong> exists when biotic components (producers, consumers, decomposers) and abiotic factors (solar energy, temperature, soil, water) maintain stable, dynamic equilibrium through evolutionary adaptation.</p>
+          <ul>
+            <li><strong>Self-Regulation:</strong> Predator-prey dynamics, nutrient cycling, and biodiversity prevent any single species from overwhelming available resources.</li>
+            <li><strong>Consequences of Imbalance:</strong> Deforestation, monoculture farming, and pollution disrupt stability, triggering soil degradation, biodiversity loss, and indirect health hazards such as the spread of vector-borne diseases.</li>
+          </ul>
+        </article>
+
+        <article class="lesson-card" id="ch1-eia">
+          <div class="lesson-top">
+            <span class="lesson-badge">Lesson 1.5</span>
+            <label class="complete-check"><input type="checkbox" class="lesson-done-cb" data-id="1.5" /> Mark Complete</label>
+          </div>
+          <h3>Environmental Impact Assessment (EIA)</h3>
+          <p><strong>Environmental Impact Assessment (EIA)</strong> is the systematic process of predicting, visualizing, and evaluating the potential environmental consequences of a proposed developmental or industrial project <em>before</em> execution. It integrates environmental safeguards at project initiation so harmful projects can be modified or shelved early.</p>
+          <ol>
+            <li><strong>Step 1 — Project &amp; Site Description:</strong> Define construction site, industrial processes, production capacity, and estimated water and raw material requirements.</li>
+            <li><strong>Step 2 — Evaluation of Alternatives:</strong> Assess alternative sites, technologies, and designs to minimize ecological damage.</li>
+            <li><strong>Step 3 — Baseline Data Collection:</strong> Document existing environmental conditions (air, water, soil, flora, fauna, socio-economic status) within a defined study radius around the proposed site, followed by impact prediction, mitigation planning, and Environmental Management Plan (EMP) preparation.</li>
+          </ol>
+        </article>
+
+        <article class="lesson-card" id="ch1-human">
+          <div class="lesson-top">
+            <span class="lesson-badge">Lesson 1.6</span>
+            <label class="complete-check"><input type="checkbox" class="lesson-done-cb" data-id="1.6" /> Mark Complete</label>
+          </div>
+          <h3>Human Activities and Environment</h3>
+          <p>Humans depend on the environment for food, shelter, comfort, and security, but intensive activities often degrade natural systems:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Human Activity</th>
+                  <th>Major Environmental Impacts</th>
+                  <th>Remedial Measures</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Agriculture</strong></td>
+                  <td>Soil erosion, salinization, nutrient/pesticide runoff (e.g., Endosulfan tragedy in Kerala), water burden, forest clearing (e.g., Kodagu landslides).</td>
+                  <td>Increase vegetative cover, crop rotation, conservation tillage, controlled fertilizer/pesticide use.</td>
+                </tr>
+                <tr>
+                  <td><strong>Housing &amp; Urbanization</strong></td>
+                  <td>Deforestation, extraction of stone/mud, disrupted stormwater drainage, urban heat islands, solid waste &amp; sewage stress.</td>
+                  <td>Eco-friendly/local building materials, green infrastructure, rainwater harvesting, wastewater treatment.</td>
+                </tr>
+                <tr>
+                  <td><strong>Transportation</strong></td>
+                  <td>Habitat fragmentation, air &amp; noise pollution, greenhouse gas emissions, land-use change for roads/airports.</td>
+                  <td>Public transit, rail transport, catalytic converters, electric/hydrogen vehicles.</td>
+                </tr>
+                <tr>
+                  <td><strong>Industries &amp; Mining</strong></td>
+                  <td>Fossil fuel depletion, air/water/noise pollution, barren mined land, downstream sedimentation, heavy metal leaching.</td>
+                  <td>Effluent treatment plants (ETPs), strict emission standards, mine reclamation, 3Rs (Reduce, Reuse, Recycle).</td>
+                </tr>
+                <tr>
+                  <td><strong>Power &amp; Water Projects</strong></td>
+                  <td>Submergence of forests, displacement/rehabilitation of villages, thermal pollution, acid rain, radioactive risk.</td>
+                  <td>Shift to decentralized renewables, environmental flow maintenance, strict safety protocols.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="lesson-card" id="ch1-sdg">
+          <div class="lesson-top">
+            <span class="lesson-badge">Lesson 1.7</span>
+            <label class="complete-check"><input type="checkbox" class="lesson-done-cb" data-id="1.7" /> Mark Complete</label>
+          </div>
+          <h3>Sustainable Development &amp; Sustainable Development Goals (SDGs)</h3>
+          <p><strong>Sustainable Development</strong> means meeting the needs of the present generation without compromising the ability of future generations to meet their own needs. Ideally, development causes no irreversible damage to the ecosystem and balances <strong>environmental protection, social equity, and economic growth</strong>.</p>
+          <ul>
+            <li><strong>UN Sustainable Development Goals (SDGs):</strong> Adopted in 2015 as part of the UN 2030 Agenda, the <strong>17 SDGs</strong> provide a global blueprint addressing poverty, clean water &amp; sanitation (SDG 6), affordable &amp; clean energy (SDG 7), sustainable cities (SDG 11), responsible consumption (SDG 12), climate action (SDG 13), life below water (SDG 14), and life on land (SDG 15).</li>
+            <li><strong>Key Frameworks:</strong> Guided globally by frameworks like <em>Agenda 21</em> (Rio Earth Summit) and operationalized via afforestation, the 3Rs, clean energy transitions, and integrated resource management.</li>
+          </ul>
+        </article>
+
+        <!-- Chapter 1 Quiz -->
+        <div class="quiz-box" id="quiz-mod-1" data-module="1">
+          <div class="quiz-header">
+            <div>
+              <span class="quiz-tag">Chapter 1 Checkpoint</span>
+              <h3>Module 01 Practice Quiz</h3>
+            </div>
+            <button class="btn-secondary shuffle-chapter-btn" data-module="1">↻ Shuffle Questions</button>
+          </div>
+          <div class="quiz-questions-container" id="quiz-container-1"></div>
+          <div class="quiz-footer">
+            <button class="btn-primary submit-chapter-btn" data-module="1">Submit Module 01 Quiz</button>
+            <span class="quiz-score-display" id="score-display-1"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 2 ==================== -->
+      <section class="chapter-block" id="chapter-2">
+        <div class="chapter-header">
+          <span class="chapter-tag">Module 02</span>
+          <h2>2. Natural Resources</h2>
+          <p>Covers classification of natural resources, freshwater availability and quality, mineral exploration, and forest conservation.</p>
+        </div>
+
+        <article class="lesson-card" id="ch2-natural">
+          <div class="lesson-top">
+            <span class="lesson-badge">Lesson 2.1</span>
+            <label class="complete-check"><input type="checkbox" class="lesson-done-cb" data-id="2.1" /> Mark Complete</label>
+          </div>
+          <h3>Natural Resource Overview</h3>
+          <p><strong>Natural resources</strong> are materials and energy sources obtained directly from nature (Earth) that humans cannot manufacture, serving as the raw foundation for survival and economic activity.</p>
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>Renewable Natural Resources</h4>
+              <p>Resources replenished naturally at rates comparable to or faster than human consumption—such as <strong>sunlight, wind, water, biomass, tides, and geothermal heat</strong> (as well as forests and groundwater if harvested sustainably).</p>
+            </div>
+            <div class="info-box">
+              <h4>Non-Renewable Natural Resources</h4>
+              <p>Resources formed over millions to billions of years through geological processes that cannot be replenished once exhausted—such as <strong>coal, petroleum, natural gas, metallic ores, and nuclear minerals</strong>.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson-card" id="ch2-water">
+          <div class="lesson-top">
+            <span class="lesson-badge">Lesson 2.2</span>
+            <label class="complete-check"><input type="checkbox" class="lesson-done-cb" data-id="2.2" /> Mark Complete</label>
+          </div>
+          <h3>Water Resource</h3>
+          <p>Although oceans cover ~75% of Earth's surface ("Water Planet"), ocean water is saline. <strong>Freshwater accounts for only ~2.5% to 2.7%</strong> of total global water (mostly locked in glaciers/icecaps and deep groundwater), making accessible freshwater scarce and vulnerable to overuse and pollution.</p>
+          <ul>
+            <li><strong>Natural Sources of Freshwater:</strong>
+              <ul>
+                <li><em>Surface Water:</em> Rivers, lakes, and freshwater wetlands replenished by precipitation.</li>
+                <li><em>Under-River Flow (Hyporheic Zone):</em> Subsurface water flowing through rocks and sediments beneath a river and its floodplain.</li>
+                <li><em>Groundwater:</em> Water stored in soil pore spaces and underground rock layers called <strong>aquifers</strong> (recharged by seepage; over-extraction leads to depletion).</li>
+                <li><em>Frozen Water:</em> Glaciers and snowpacks (e.g., Himalayan glaciers feeding 10 major Asian rivers).</li>
+              </ul>
+            </li>
+            <li><strong>Water Quality Indicators:</strong> Six principal parameters determine water health—<strong>Dissolved Oxygen (DO), Turbidity, pH, Bio-indicators, Nitrates, and Temperature</strong>. High Biochemical Oxygen Demand (BOD) indicates organic pollution.</li>
+            <li><strong>Water-Borne &amp; Water-Induced Health Issues:</strong>
+              <ul>
+                <li><em>Water-Borne Diseases:</em> Caused by pathogenic microbes in contaminated water—<strong>Cholera</strong> (<em>Vibrio cholerae</em>), <strong>Typhoid</strong> (<em>Salmonella typhi</em>), <strong>Diarrhea</strong>, Hepatitis A, and Dysentery.</li>
+                <li><em>Water-Induced Diseases:</em> Transmitted by vectors breeding in water—e.g., <strong>Malaria</strong> and Dengue.</li>
+                <li><em>Chemical Contamination:</em> Excess <strong>Fluoride</strong> causes <em>dental and skeletal fluorosis</em> (affecting teeth and bones); excess <strong>Nitrates</strong> cause <em>blue baby syndrome</em> (methemoglobinemia).</li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+
+        <article class="lesson-card" id="ch2-mineral">
+          <div class="lesson-top">
+            <span class="lesson-badge">Lesson 2.3</span>
+            <label class="complete-check"><input type="checkbox" class="lesson-done-cb" data-id="2.3" /> Mark Complete</label>
+          </div>
+          <h3>Mineral Resource</h3>
+          <p><strong>Mineral resources</strong> are naturally occurring inorganic substances extracted from Earth's crust or ocean floor, formed over millions of years (hence non-renewable).</p>
+          <ul>
+            <li><strong>Categories:</strong>
+              <ul>
+                <li><em>Metalliferous Ores:</em> Iron (hematite), Aluminum (<strong>bauxite</strong>), Copper, Manganese, Gold, Silver.</li>
+                <li><em>Non-Metallic Deposits:</em> Building stones (granite, basalt, marble, limestone for cement, sand, gravel) and chemical minerals (salts, sulfur, graphite, potassium for NPK fertilizers).</li>
+                <li><em>Energy Minerals:</em> Fossil fuels (coal, petroleum, natural gas) and nuclear fuels (uranium, thorium).</li>
+              </ul>
+            </li>
+            <li><strong>Mineral Exploration Methods:</strong> Satellite <strong>remote sensing</strong> (fastest/widest), aerial photography, magnetic surveys (for iron ore), radioactivity measurements, seismic surveys, electrical resistance, core borehole drilling, and groundwater chemical analysis.</li>
+            <li><strong>Human &amp; Industrial Uses:</strong> Essential trace nutrients for human health (Calcium for bones/teeth, Iron to prevent anemia, Zinc for immunity) as well as construction, defense, electronics, fertilizers, and jewelry.</li>
+          </ul>
+        </article>
+
+        <article class="lesson-card" id="ch2-forest">
+          <div class="lesson-top">
+            <span class="lesson-badge">Lesson 2.4</span>
+            <label class="complete-check"><input type="checkbox" class="lesson-done-cb" data-id="2.4" /> Mark Complete</label>
+          </div>
+          <h3>Forest Resource</h3>
+          <p>Forests are complex ecological communities of trees, undergrowth, wildlife, and abiotic elements, classified broadly into <strong>Tropical, Temperate Deciduous, and Coniferous (Boreal) forests</strong>.</p>
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>Ecological &amp; Commercial Functions</h4>
+              <ul>
+                <li><strong>Earth's Lungs &amp; Carbon Sink:</strong> Absorb CO₂ and release O₂ via photosynthesis, mitigating global warming.</li>
+                <li><strong>Hydrological Regulation:</strong> Act as giant sponges holding 50–80% moisture, preventing flash floods, droughts, and soil erosion.</li>
+                <li><strong>Biodiversity &amp; Livelihoods:</strong> House ~7 million species in tropical forests alone; supply timber, bamboo, medicines, resin, and Minor Forest Products (fruits, honey, lac).</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>Deforestation &amp; Conservation</h4>
+              <ul>
+                <li><strong>Drivers:</strong> Agricultural expansion, urbanization, dams/reservoirs, mining, roads/transmission lines, overgrazing, and forest fires (~3 billion tonnes of wood extracted annually).</li>
+                <li><strong>Conservation &amp; National Forest Policy (1988):</strong> Afforestation and social forestry on degraded lands, agroforestry, LPG substitution for rural fuelwood, strict mining bans in forests, and community/women-led participation (e.g., Chipko Movement).</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 2 Quiz -->
+        <div class="quiz-box" id="quiz-mod-2" data-module="2">
+          <div class="quiz-header">
+            <div>
+              <span class="quiz-tag">Chapter 2 Checkpoint</span>
+              <h3>Module 02 Practice Quiz</h3>
+            </div>
+            <button class="btn-secondary shuffle-chapter-btn" data-module="2">↻ Shuffle Questions</button>
+          </div>
+          <div class="quiz-questions-container" id="quiz-container-2"></div>
+          <div class="quiz-footer">
+            <button class="btn-primary submit-chapter-btn" data-module="2">Submit Module 02 Quiz</button>
+            <span class="quiz-score-display" id="score-display-2"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 3 ==================== -->
+      <section class="chapter-block" id="chapter-3">
+        <div class="chapter-header">
+          <span class="chapter-tag">Module 03</span>
+          <h2>3. Energy Resources</h2>
+          <p>Covers energy fundamentals, renewable vs. non-renewable classification, nuclear energy, and hydrogen as a clean fuel.</p>
+        </div>
+
+        <article class="lesson-card" id="ch3-energy">
+          <div class="lesson-top">
+            <span class="lesson-badge">Lesson 3.1</span>
+            <label class="complete-check"><input type="checkbox" class="lesson-done-cb" data-id="3.1" /> Mark Complete</label>
+          </div>
+          <h3>Energy &amp; Global Demand Overview</h3>
+          <p><strong>Energy</strong> is the capacity to do work and is the primary driver of economic development, transportation, industry, and modern living. Because conventional fossil fuel reserves are finite and drive climate change, global energy policy focuses on efficiency and transitioning to clean, sustainable alternatives.</p>
+        </article>
+
+        <article class="lesson-card" id="ch3-classification">
+          <div class="lesson-top">
+            <span class="lesson-badge">Lesson 3.2</span>
+            <label class="complete-check"><input type="checkbox" class="lesson-done-cb" data-id="3.2" /> Mark Complete</label>
+          </div>
+          <h3>Classification of Energy (Conventional &amp; Non-Conventional / Renewable)</h3>
+          <p>Energy sources are classified by renewability and commercial maturity into <strong>Conventional</strong> (coal, petroleum, natural gas, large hydro, firewood) and <strong>Non-Conventional / Renewable</strong> sources:</p>
+          <ul>
+            <li><strong>Solar Energy:</strong> Harnessed from sunlight via photovoltaic (PV) cells (electricity) and solar thermal collectors (heating). Clean and inexhaustible with zero operational greenhouse emissions, though intermittent at night/cloudy weather.</li>
+            <li><strong>Wind Energy:</strong> Kinetic energy of moving air (typically &ge;14 mph average speed) spins wind turbine blades connected to a generator. Very low carbon footprint.</li>
+            <li><strong>Hydropower:</strong> Potential energy of falling water turns turbines.
+              <ul>
+                <li><em>Large Hydro:</em> Generates ~16.6% of global electricity (70% of renewable electricity), zero direct air pollution, but causes forest submergence, community displacement, seismic risk, and transmission losses.</li>
+                <li><em>Mini &amp; Micro Hydro:</em> Decentralized plants on small streams/canals with minimal ecological disruption.</li>
+              </ul>
+            </li>
+            <li><strong>Biomass &amp; Biogas Energy:</strong> Stored solar energy in wood, crop residues, and sugarcane bagasse. <strong>Biogas</strong> is produced by <em>anaerobic digestion</em> of organic/animal waste, yielding clean methane-rich fuel and nutrient-rich slurry.</li>
+            <li><strong>Tidal &amp; Wave Power:</strong> Derived from gravitational pull of the Moon and Sun (tides) and wind-driven ocean swells (waves).</li>
+            <li><strong>Geothermal Energy:</strong> Earth's internal heat from molten magma warming underground geothermal reservoirs, tapped via wells for direct heating and steam turbines.</li>
+          </ul>
+        </article>
+
+        <article class="lesson-card" id="ch3-nonrenewable">
+          <div class="lesson-top">
+            <span class="lesson-badge">Lesson 3.3</span>
+            <label class="complete-check"><input type="checkbox" class="lesson-done-cb" data-id="3.3" /> Mark Complete</label>
+          </div>
+          <h3>Non-Renewable Energy, Nuclear Power &amp; Hydrogen Fuel</h3>
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>Fossil Fuels &amp; Thermal Power</h4>
+              <p><strong>Coal, petroleum, and natural gas</strong> formed over millions of years from buried organic matter. Thermal power plants burn fossil fuels to generate high-pressure steam that drives turbines (accounting for ~70% of India's installed power capacity).</p>
+              <p><strong>Impacts:</strong> CO₂ emissions (global warming), SO₂ &amp; NOₓ (acid rain), particulate air pollution, coal mining land degradation, and thermal water pollution.</p>
+            </div>
+            <div class="info-box">
+              <h4>Nuclear Energy ($E = mc^2$)</h4>
+              <p>Generated via controlled <strong>nuclear fission</strong> (splitting heavy nuclei like Uranium-235) or fusion to produce steam. 1 kg of uranium yields energy equivalent to ~3,300 tonnes of high-grade coal with minimal land footprint and zero CO₂ during operation.</p>
+              <p><strong>Drawbacks:</strong> Long-lived radioactive waste disposal, thermal pollution, radiation hazards, high capital/security risks, and potential nuclear accidents.</p>
+            </div>
+          </div>
+
+          <div class="callout">
+            <h4>Hydrogen as an Alternative Clean Fuel</h4>
+            <p>Hydrogen powers fuel cells in zero-emission vehicles (2–3&times; more efficient than gasoline ICEs), emitting <strong>only water (H₂O)</strong> as a byproduct. 1 kg of hydrogen holds roughly the same energy as 1 gallon (2.8 kg) of gasoline. In India, current hydrogen demand (~6 million tonnes) serves refineries (46%) and ammonia/fertilizer production (48%), backed by the <strong>National Green Hydrogen Mission (2023, ₹19,744 crore outlay)</strong> and Hythane (18% H₂ + 82% CNG) pilot buses.</p>
+          </div>
+        </article>
+
+        <!-- Chapter 3 Quiz -->
+        <div class="quiz-box" id="quiz-mod-3" data-module="3">
+          <div class="quiz-header">
+            <div>
+              <span class="quiz-tag">Chapter 3 Checkpoint</span>
+              <h3>Module 03 Practice Quiz</h3>
+            </div>
+            <button class="btn-secondary shuffle-chapter-btn" data-module="3">↻ Shuffle Questions</button>
+          </div>
+          <div class="quiz-questions-container" id="quiz-container-3"></div>
+          <div class="quiz-footer">
+            <button class="btn-primary submit-chapter-btn" data-module="3">Submit Module 03 Quiz</button>
+            <span class="quiz-score-display" id="score-display-3"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FINAL 25-QUESTION RANDOM SHUFFLE QUIZ ==================== -->
+      <section class="final-quiz-wrapper" id="final-quiz-section">
+        <div class="final-header">
+          <div>
+            <span class="pill">Comprehensive Assessment</span>
+            <h2>Final Mastery Quiz — 25 Randomized Questions</h2>
+            <p>Draws 25 random questions across Module 1, Module 2, and Module 3. Click <strong>Shuffle &amp; Draw New 25 Questions</strong> anytime for a fresh practice set with shuffled answer options.</p>
+          </div>
+          <div class="final-controls">
+            <button class="btn-secondary" id="shuffle-final-btn">🔀 Shuffle &amp; Draw New 25 Questions</button>
+          </div>
+        </div>
+
+        <div class="quiz-stats-bar">
+          <span>Questions: <strong>25</strong></span>
+          <span>Pool Size: <strong id="pool-size-count">60+</strong> Verified MCQs</span>
+          <span id="final-live-status">Status: Ready</span>
+        </div>
+
+        <div id="final-quiz-container" class="quiz-questions-container"></div>
+
+        <div class="quiz-footer final-footer">
+          <button class="btn-primary" id="submit-final-btn">Grade Final 25-Question Quiz</button>
+          <button class="btn-outline" id="reset-final-btn">Clear Answers</button>
+          <div class="final-score-banner" id="final-score-display"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
