@@ -1,0 +1,19 @@
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1b2430;--mute:#5b6675;--acc:#0a6c74;--ok:#1f7a3d;--bad:#b3261e;--line:#d9dee6}
+@media(prefers-color-scheme:dark){:root{--bg:#12171d;--card:#1a2129;--ink:#e8edf2;--mute:#9aa6b4;--acc:#4cc2cc;--ok:#5fd08a;--bad:#ff8a80;--line:#2c3641}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav{max-width:860px;margin:auto;padding:.6rem 1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+nav b{margin-right:auto}a{color:var(--acc)}nav a{text-decoration:none;font-weight:600}
+main{max-width:860px;margin:auto;padding:1rem}
+h1{font-size:1.7rem;margin:.5rem 0}h2{margin:0 0 .4rem;font-size:1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin:1rem 0}
+.card ul{margin:.4rem 0;padding-left:1.2rem}code{background:var(--bg);padding:0 .3rem;border-radius:4px}
+.btn{display:inline-block;background:var(--acc);color:var(--bg);border:0;border-radius:6px;padding:.5rem 1rem;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.alt{background:none;color:var(--acc);border:1px solid var(--acc)}
+.q p{margin:.2rem 0 .6rem;font-weight:600}.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.5rem .8rem;margin:.3rem 0;font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--acc)}.opt.sel{border-color:var(--acc);outline:2px solid var(--acc)}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.exp{margin-top:.5rem;padding:.5rem .8rem;border-left:3px solid var(--acc);color:var(--mute)}
+.bar{position:sticky;top:3.1rem;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.4rem 1rem;margin:.5rem 0;z-index:4;display:flex;justify-content:space-between}
+.grid{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}label{display:flex;gap:.5rem;align-items:center}
+input[type=number]{font:inherit;width:6rem;padding:.3rem;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
