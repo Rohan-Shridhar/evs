@@ -1,57 +1,142 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>General Aptitude: Quick Revision</title><link rel="stylesheet" href="css/style.css"></head>
-<body><header></header><main>
-<h1>General Aptitude: Quick Revision</h1>
-<p>Read the notes, take the 50-question quiz for each topic, then build your own mock paper in the <a href="exam.html">exam simulator</a>.</p>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Concise notes, formulas, and worked examples for general aptitude topics.">
+  <meta name="color-scheme" content="light dark">
+  <title>General aptitude notes</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="reading-layout">
+    <article class="reading-content">
+      <header class="page-heading">
+        <p class="eyebrow">Reference notes</p>
+        <h1>General aptitude</h1>
+        <p>Key methods and worked examples for seven common aptitude topics.</p>
+      </header>
 
-<section class="card"><h2>1. Time &amp; Work</h2>
-<ul><li>Efficiency = 1 / time taken. A 10-day job has efficiency 1/10 per day.</li>
-<li>Work ∝ P × D × H × E. For the same work, <code>P₁D₁H₁E₁ = P₂D₂H₂E₂</code>. Drop H if hours aren't given, and E if there is one type of worker.</li>
-<li>Working together, efficiencies add. Time = 1 / net efficiency.</li></ul>
-<p><b>Example:</b> A = 10 days, B = 40 days. 1/10 + 1/40 = 1/8, so 8 days together.</p>
-<p><b>Example:</b> 25 men, 36 days, 10 h/day. For 20 days at 6 h/day: (25×36×10)/(20×6) = 75 men.</p>
-<a class="btn" href="quiz.html?t=time-work">Quiz</a></section>
+      <section class="note-section" id="time-work" aria-labelledby="heading-time-work">
+        <h2 id="heading-time-work">Time and work</h2>
+        <p>Convert the time each person needs into a daily work rate. Rates for people working together add; subtract a rate when someone reverses or undoes the work.</p>
+        <ul>
+          <li>Efficiency = 1 ÷ time taken. A 10-day job has an efficiency of 1/10 per day.</li>
+          <li>For the same work, people × days × hours × efficiency stays constant. Omit hours when they are unchanged, and efficiency when everyone works at the same rate.</li>
+          <li>Working together: add efficiencies. Time = 1 ÷ net efficiency.</li>
+        </ul>
+        <pre class="formula"><code>Same work: P₁ × D₁ × H₁ × E₁ = P₂ × D₂ × H₂ × E₂
+Together:  time = 1 ÷ (rate₁ + rate₂ + ...)</code></pre>
+        <blockquote class="worked-example">
+          <p><strong>Worked example</strong> A finishes in 10 days and B in 40. Their combined rate is 1/10 + 1/40 = 1/8, so together they finish in 8 days.</p>
+          <p>For the same job, 25 people working 36 days at 10 hours a day are replaced by 20 days at 6 hours a day: (25 × 36 × 10) ÷ (20 × 6) = 75 people.</p>
+        </blockquote>
+        <p class="practice-link"><a href="quiz.html?t=time-work">Practice this topic</a></p>
+      </section>
 
-<section class="card"><h2>2. Pipes &amp; Cisterns</h2>
-<ul><li>A filling pipe has positive efficiency (1/time). A draining pipe or hole is negative.</li><li>Net efficiency = sum of all. Time = 1 / net.</li></ul>
-<p><b>Example:</b> X = 5 h, Y = 4 h, drain = 20 h. 1/5 + 1/4 − 1/20 = 2/5, so 2.5 hours.</p>
-<a class="btn" href="quiz.html?t=pipes">Quiz</a></section>
+      <section class="note-section" id="pipes" aria-labelledby="heading-pipes">
+        <h2 id="heading-pipes">Pipes and cisterns</h2>
+        <p>Represent each pipe as a rate. Filling rates are positive; draining pipes and leaks have negative rates.</p>
+        <pre class="formula"><code>Net rate = sum of pipe rates
+Fill time = 1 ÷ net rate</code></pre>
+        <blockquote class="worked-example">
+          <p><strong>Worked example</strong> Pipes X and Y fill a tank in 5 and 4 hours. A drain empties it in 20 hours. The net rate is 1/5 + 1/4 − 1/20 = 2/5 tank per hour, so the tank fills in 2.5 hours.</p>
+        </blockquote>
+        <p class="practice-link"><a href="quiz.html?t=pipes">Practice this topic</a></p>
+      </section>
 
-<section class="card"><h2>3. Ratio &amp; Proportion</h2>
-<ul><li>a : b = c : d means product of means = product of extremes: <code>b × c = a × d</code>.</li>
-<li>For shares in ratio 5:2:4:3, call them 5x, 2x, 4x, 3x and use the given difference or total to find x.</li></ul>
-<p><b>Example:</b> 60 L milk : water = 2 : 1 gives 40 L milk and 20 L water. For milk : water = 1 : 2, add 60 L of water (20 + x = 80).</p>
-<p><b>Example:</b> Ages 4 : 5 : 9, sum nine years ago = 45. 18x = 72, x = 4, so ages are 16, 20, 36.</p>
-<a class="btn" href="quiz.html?t=ratio">Quiz</a></section>
+      <section class="note-section" id="ratio" aria-labelledby="heading-ratio">
+        <h2 id="heading-ratio">Ratio and proportion</h2>
+        <p>A ratio compares quantities in the same units. Use a common multiplier when a total or difference is given.</p>
+        <pre class="formula"><code>a : b = c : d  →  b × c = a × d
+Share in ratio 5 : 2 : 4 : 3  →  5x, 2x, 4x, 3x</code></pre>
+        <blockquote class="worked-example">
+          <p><strong>Worked example</strong> In 60 L of milk and water at 2:1, there are 40 L of milk and 20 L of water. To change the ratio to 1:2 by adding water, solve 20 + x = 80; add 60 L.</p>
+          <p>Three ages are in the ratio 4:5:9. If their total nine years ago was 45, then 18x − 27 = 45, so x = 4 and their current ages are 16, 20, and 36.</p>
+        </blockquote>
+        <p class="practice-link"><a href="quiz.html?t=ratio">Practice this topic</a></p>
+      </section>
 
-<section class="card"><h2>4. Simple &amp; Compound Interest</h2>
-<ul><li>SI = PRT / 100.</li><li>CI: A = P(1 + R/100)ⁿ, CI = A − P.</li>
-<li>Half-yearly: rate ÷ 2, time × 2. Quarterly: rate ÷ 4, time × 4.</li>
-<li>Shortcut for 2 years: <code>CI − SI = P(R/100)²</code>.</li></ul>
-<p><b>Example:</b> CI − SI = ₹549 at 10% for 2 years. 0.01P = 549, so P = ₹54,900.</p>
-<a class="btn" href="quiz.html?t=interest">Quiz</a></section>
+      <section class="note-section" id="interest" aria-labelledby="heading-interest">
+        <h2 id="heading-interest">Simple and compound interest</h2>
+        <p>Simple interest is calculated on the original principal. Compound interest is calculated on the growing amount.</p>
+        <pre class="formula"><code>SI = (P × R × T) ÷ 100
+A = P × (1 + R/100)ⁿ
+CI = A − P
+Two years: CI − SI = P × (R/100)²</code></pre>
+        <ul>
+          <li>For half-yearly compounding, divide the rate by 2 and double the number of periods.</li>
+          <li>For quarterly compounding, divide the rate by 4 and multiply the number of periods by 4.</li>
+        </ul>
+        <blockquote class="worked-example">
+          <p><strong>Worked example</strong> If CI exceeds SI by ₹549 after two years at 10%, then 0.01P = 549. The principal is ₹54,900.</p>
+        </blockquote>
+        <p class="practice-link"><a href="quiz.html?t=interest">Practice this topic</a></p>
+      </section>
 
-<section class="card"><h2>5. Time, Speed &amp; Distance</h2>
-<ul><li>D = S × T. km/h → m/s: ×5/18. m/s → km/h: ×18/5.</li>
-<li>Average speed for equal distances (go and return): <code>2S₁S₂ / (S₁ + S₂)</code>. Otherwise total distance / total time.</li>
-<li>Relative speed: same direction subtract, opposite directions add.</li>
-<li>Train crossing a pole or man: distance = L. Crossing a platform: L + platform.</li></ul>
-<p><b>Example:</b> 110 m train at 60 km/h, man running opposite at 6 km/h. 66 km/h = 55/3 m/s, so 110 ÷ (55/3) = 6 s.</p>
-<a class="btn" href="quiz.html?t=tsd">Quiz</a></section>
+      <section class="note-section" id="tsd" aria-labelledby="heading-tsd">
+        <h2 id="heading-tsd">Time, speed, and distance</h2>
+        <p>Keep units consistent before calculating. For equal distances, the average speed is not the arithmetic mean of the speeds.</p>
+        <pre class="formula"><code>Distance = speed × time
+km/h → m/s: multiply by 5/18
+m/s → km/h: multiply by 18/5
+Equal-distance average speed = 2S₁S₂ ÷ (S₁ + S₂)</code></pre>
+        <ul>
+          <li>Relative speed: subtract for the same direction, add for opposite directions.</li>
+          <li>A train crossing a pole travels its own length. Crossing a platform, it travels its length plus the platform length.</li>
+        </ul>
+        <blockquote class="worked-example">
+          <p><strong>Worked example</strong> A 110 m train travels at 60 km/h, while a person runs in the opposite direction at 6 km/h. Their relative speed is 66 km/h = 55/3 m/s, so the train passes in 110 ÷ (55/3) = 6 seconds.</p>
+        </blockquote>
+        <p class="practice-link"><a href="quiz.html?t=tsd">Practice this topic</a></p>
+      </section>
 
-<section class="card"><h2>6. Blood Relations</h2>
-<ul><li>Draw the family tree. Fix gender and generation from the clues first.</li></ul>
-<p><b>Example:</b> E is the son of A and brother of D, so A is the parent of C, D and E. A is male, so B (A's brother) is C's uncle.</p>
-<a class="btn" href="quiz.html?t=blood">Quiz</a></section>
+      <section class="note-section" id="blood" aria-labelledby="heading-blood">
+        <h2 id="heading-blood">Blood relations</h2>
+        <p>Draw a family tree from the clues. Establish each person’s gender and generation before identifying the requested relationship.</p>
+        <blockquote class="worked-example">
+          <p><strong>Worked example</strong> E is A’s son and D’s brother, so A is a parent of both. If the clues also establish that A is C’s parent, and A is male, A’s brother B is C’s uncle.</p>
+        </blockquote>
+        <p class="practice-link"><a href="quiz.html?t=blood">Practice this topic</a></p>
+      </section>
 
-<section class="card"><h2>7. Verbal Ability</h2>
-<ul><li>Analogy: partial : impartial :: popular : unpopular (opposites).</li>
-<li>Past continuous for an action in progress when interrupted: "When you called, I <b>was taking</b> a shower."</li>
-<li>Subject-verb agreement: singular subject → has, plural → have. Two subjects joined by "and" make a plural.</li></ul>
-<a class="btn" href="quiz.html?t=verbal">Quiz</a></section>
+      <section class="note-section" id="verbal" aria-labelledby="heading-verbal">
+        <h2 id="heading-verbal">Verbal ability</h2>
+        <p>Look for the specific relationship between words and match verb tense and number to the subject.</p>
+        <ul>
+          <li>Analogy: <em>partial : impartial :: popular : unpopular</em> (opposites).</li>
+          <li>Use past continuous for an action in progress when another action interrupts it: “When you called, I was taking a shower.”</li>
+          <li>A singular subject takes <em>has</em>; a plural subject takes <em>have</em>. Two subjects joined by “and” are plural.</li>
+        </ul>
+        <p class="practice-link"><a href="quiz.html?t=verbal">Practice this topic</a></p>
+      </section>
 
-<section class="card"><h2>Last-minute cheat sheet</h2><ul>
-<li>Efficiency = 1/time; add when working together; an emptying pipe is negative.</li>
-<li>Work: P·D·H·E, and equal work means equal products.</li>
-<li>CI half-yearly: R/2 and 2n. Quarterly: R/4 and 4n.</li>
-<li>Average speed (equal distances): 2S₁S₂/(S₁+S₂). Train + platform: L + platform.</li></ul></section>
-</main><script src="js/app.js"></script></body></html>
+      <section class="note-section" id="quick-reference" aria-labelledby="heading-quick-reference">
+        <h2 id="heading-quick-reference">Quick reference</h2>
+        <ul>
+          <li>Work rate = 1 ÷ time; add rates when working together and subtract draining rates.</li>
+          <li>For equal work, people × days × hours × efficiency is constant.</li>
+          <li>Half-yearly compound interest uses R/2 and 2n periods; quarterly uses R/4 and 4n.</li>
+          <li>Equal-distance average speed = 2S₁S₂ ÷ (S₁ + S₂). Train crossing a platform: distance = train + platform length.</li>
+        </ul>
+      </section>
+    </article>
+    <details class="contents" open>
+      <summary>On this page</summary>
+      <nav aria-label="On this page">
+        <a href="#time-work">Time and work</a>
+        <a href="#pipes">Pipes and cisterns</a>
+        <a href="#ratio">Ratio and proportion</a>
+        <a href="#interest">Simple and compound interest</a>
+        <a href="#tsd">Time, speed, and distance</a>
+        <a href="#blood">Blood relations</a>
+        <a href="#verbal">Verbal ability</a>
+        <a href="#quick-reference">Quick reference</a>
+      </nav>
+    </details>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
