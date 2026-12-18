@@ -1,61 +1,285 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CIE 3 Competitive Coding – Practice</title>
+<title>CIE 3 · Competitive Coding — Practice</title>
+<meta name="description" content="Practice and quiz on dynamic programming, greedy, backtracking, topological sort, minimum spanning trees and competitive programming.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/practice.css">
+<link rel="stylesheet" href="css/quiz.css">
+<script>
+  /* Set the theme before first paint so there is no flash of the wrong palette. */
+  (function () {
+    var pref = null;
+    try {
+      var raw = window.localStorage.getItem('cie3.practice.v1');
+      if (raw) { pref = JSON.parse(raw).theme; }
+    } catch (e) { pref = null; }
+    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = (pref === 'light' || pref === 'dark') ? pref : (dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
 </head>
 <body>
-<header>
-  <h1>CIE 3 · Competitive Coding</h1>
-  <nav>
-    <button class="tab active" data-tab="practice">Practice</button>
-    <button class="tab" data-tab="quiz">Quiz</button>
-  </nav>
-</header>
-<main>
-  <section id="practice" class="panel active">
-    <div id="sectionList"></div>
-  </section>
+<div class="app">
 
-  <section id="quiz" class="panel">
-    <div id="setup" class="card">
-      <h2>Build your quiz</h2>
-      <div class="row">
-        <button class="small" id="allBtn">Select all</button>
-        <button class="small" id="noneBtn">Clear</button>
-      </div>
-      <div id="topicChecks"></div>
-      <label class="count">Number of questions
-        <input type="number" id="numQ" min="1" value="10">
-        <span id="availText"></span>
-      </label>
-      <p id="setupMsg" class="msg"></p>
-      <button class="primary" id="startBtn">Start quiz</button>
-    </div>
-
-    <div id="run" class="card hidden">
-      <div class="progress"><div id="bar"></div></div>
-      <div class="meta"><span id="counter"></span><span id="topicTag" class="tag"></span></div>
-      <h3 id="qText"></h3>
-      <div id="opts"></div>
-      <div id="feedback" class="hidden"></div>
-      <div class="row">
-        <button class="small" id="quitBtn">End quiz</button>
-        <button class="primary" id="nextBtn" disabled>Next</button>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i data-lucide="braces"></i></span>
+      <div class="brand-copy">
+        <h1 class="brand-title">CIE 3 · Competitive Coding</h1>
+        <p class="brand-sub" id="appSubtitle">
+          <span>6 topics</span><span class="dot"></span><span>150 questions</span>
+        </p>
       </div>
     </div>
 
-    <div id="result" class="card hidden">
-      <h2>Quiz complete</h2>
-      <p id="score" class="big"></p>
-      <div id="review"></div>
-      <button class="primary" id="againBtn">New quiz</button>
+    <nav class="tabs" role="tablist" aria-label="Mode">
+      <button class="tab" id="tabPractice" role="tab" type="button" aria-selected="true" aria-controls="practice" data-tab="practice">Practice</button>
+      <button class="tab" id="tabQuiz" role="tab" type="button" aria-selected="false" aria-controls="quiz" data-tab="quiz" tabindex="-1">Quiz</button>
+    </nav>
+
+    <div class="header-actions">
+      <div class="header-clock" id="headerClockWrap" data-state="running">
+        <span class="label visually-hidden">Practice time</span>
+        <span class="clock-read" id="headerClock" role="timer" aria-live="off">00:00:00</span>
+        <button class="icon-btn" id="headerClockToggle" type="button" aria-pressed="false" aria-label="Pause practice timer" title="Pause practice timer">
+          <i data-lucide="pause"></i>
+        </button>
+      </div>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme">
+        <i data-lucide="sun-moon"></i>
+      </button>
+      <button class="icon-btn" id="shortcutsBtn" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts" aria-haspopup="dialog">
+        <i data-lucide="keyboard"></i>
+      </button>
     </div>
-  </section>
-</main>
-<script src="questions.js"></script>
-<script src="script.js"></script>
+  </header>
+
+  <main class="app-main">
+    <p class="boot-error hidden" id="bootError" role="alert"></p>
+
+    <!-- ============================ PRACTICE ============================ -->
+    <section class="panel is-active" id="practice" role="tabpanel" aria-labelledby="tabPractice">
+
+      <div class="metrics" id="practiceMetrics">
+        <div class="metric">
+          <span class="label">Attempted</span>
+          <span class="metric-value" id="metricAttempted">0/150</span>
+        </div>
+        <div class="metric">
+          <span class="label">First-attempt correct</span>
+          <span class="metric-value" id="metricCorrect">0</span>
+        </div>
+        <div class="metric">
+          <span class="label">Accuracy</span>
+          <span class="metric-value" id="metricAccuracy">—</span>
+        </div>
+        <div class="metric">
+          <span class="label">Remaining</span>
+          <span class="metric-value" id="metricRemaining">150</span>
+        </div>
+      </div>
+
+      <div class="practice-grid">
+        <aside class="practice-side" aria-label="Syllabus and questions">
+
+          <section class="panel-box time-panel">
+            <div class="panel-box-head">
+              <h2 class="panel-title">Practice time</h2>
+              <span class="status-pill" id="clockStatus" data-state="running">Running</span>
+            </div>
+            <div class="time-row">
+              <div class="time-display" id="practiceClock" role="timer" aria-live="off">00:00:00</div>
+              <div class="time-actions">
+                <button class="btn btn--sm" id="clockToggle" type="button" aria-pressed="false">
+                  <i data-lucide="pause"></i><span id="clockToggleLabel">Pause</span>
+                </button>
+                <button class="icon-btn" id="clockReset" type="button" aria-label="Reset practice time" title="Reset practice time">
+                  <i data-lucide="rotate-ccw"></i>
+                </button>
+              </div>
+            </div>
+            <dl class="time-breakdown">
+              <div><dt>This question</dt><dd id="clockQuestion">0:00</dd></div>
+              <div><dt>This topic</dt><dd id="clockTopic">00:00:00</dd></div>
+            </dl>
+          </section>
+
+          <section class="panel-box syllabus-panel">
+            <div class="panel-box-head">
+              <h2 class="panel-title" id="syllabusHeading">Syllabus</h2>
+              <span class="panel-meta" id="syllabusCount">6</span>
+            </div>
+            <ul class="syllabus" id="syllabusList" aria-labelledby="syllabusHeading"></ul>
+          </section>
+        </aside>
+
+        <section class="question-pane" id="questionPane" aria-label="Active question">
+          <div class="q-meta">
+            <span class="q-id" id="qId"></span>
+            <span class="q-sep" aria-hidden="true"></span>
+            <span class="q-position" id="qPosition"></span>
+            <span class="q-time"><i data-lucide="timer"></i><span id="paneQTime">0:00</span></span>
+            <button class="btn btn--sm btn--ghost hidden" id="tryAgainBtn" type="button">
+              <i data-lucide="rotate-ccw"></i>Try again
+            </button>
+          </div>
+
+          <div class="rail-strip">
+            <div class="rail-head">
+              <span class="rail-topic" id="qTopic"></span>
+              <ul class="rail-legend">
+                <li><i class="swatch" data-state="unanswered"></i>Unanswered</li>
+                <li><i class="swatch" data-state="correct"></i>Correct</li>
+                <li><i class="swatch" data-state="incorrect"></i>Incorrect</li>
+                <li><i class="swatch" data-state="current"></i>Current</li>
+              </ul>
+            </div>
+            <div class="rail" id="questionRail" role="group" aria-label="Questions in the selected topic"></div>
+            <p class="rail-empty hidden" id="railEmpty">No questions in this topic.</p>
+          </div>
+
+          <h2 class="q-text" id="qText"></h2>
+          <div class="options" id="qOptions" role="group" aria-labelledby="qText"></div>
+          <div class="feedback hidden" id="qFeedback" role="status" aria-live="polite"></div>
+          <footer class="q-footer">
+            <button class="btn btn--sm btn--ghost" id="prevBtn" type="button">
+              <i data-lucide="chevron-left"></i>Previous
+            </button>
+            <p class="kbd-hint" id="kbdHint">A–D answer · ← → move · Space pause · ? shortcuts</p>
+            <button class="btn btn--sm btn--primary" id="paneNext" type="button">
+              Next question<i data-lucide="chevron-right"></i>
+            </button>
+          </footer>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================== QUIZ ============================== -->
+    <section class="panel" id="quiz" role="tabpanel" aria-labelledby="tabQuiz">
+
+      <div class="quiz-view" id="quizSetup">
+        <div class="metrics quiz-metrics">
+          <div class="metric">
+            <span class="label">Question pool</span>
+            <span class="metric-value" id="factPool">150</span>
+          </div>
+          <div class="metric">
+            <span class="label">Topics selected</span>
+            <span class="metric-value" id="factTopics">6</span>
+          </div>
+          <div class="metric">
+            <span class="label">Practised</span>
+            <span class="metric-value" id="factPractised">0 of 150</span>
+          </div>
+        </div>
+
+        <div class="quiz-setup-grid">
+          <section class="panel-box">
+            <div class="panel-box-head">
+              <h2 class="panel-title">Build a quiz</h2>
+              <span class="panel-meta" id="selectedSummary">6 selected · 150 questions</span>
+            </div>
+            <div class="setup-actions">
+              <button class="btn btn--sm btn--ghost" id="allBtn" type="button">Select all</button>
+              <button class="btn btn--sm btn--ghost" id="noneBtn" type="button">Clear</button>
+            </div>
+            <ul class="topic-checks" id="topicChecks"></ul>
+          </section>
+
+          <section class="panel-box setup-length">
+            <h2 class="panel-title">Length</h2>
+            <label class="field-label" for="numQ">Number of questions</label>
+            <div class="field-row">
+              <input class="field" type="number" id="numQ" min="1" max="150" value="10" inputmode="numeric">
+              <span class="field-note" id="availText">150 available</span>
+            </div>
+            <p class="form-msg" id="setupMsg" role="alert"></p>
+            <button class="btn btn--primary btn--lg" id="startBtn" type="button">Start quiz</button>
+            <p class="setup-note">Questions are drawn at random from the selected topics.</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="quiz-view hidden" id="quizRun">
+        <section class="question-pane" aria-label="Quiz question">
+          <div class="run-head">
+            <div class="run-progress"><div class="run-progress-bar" id="bar"></div></div>
+            <div class="run-meta">
+              <span id="counter" class="mono">Question 1 of 10</span>
+              <span class="chip" id="topicTag"></span>
+              <span class="run-score mono" id="runScore">0 correct</span>
+            </div>
+          </div>
+          <h2 class="q-text" id="runQText"></h2>
+          <div class="options" id="runOptions" role="group" aria-labelledby="runQText"></div>
+          <div class="feedback hidden" id="runFeedback" role="status" aria-live="polite"></div>
+          <footer class="q-footer">
+            <button class="btn btn--sm btn--ghost" id="quitBtn" type="button">End quiz</button>
+            <p class="kbd-hint">A–D answer · → next</p>
+            <button class="btn btn--sm btn--primary" id="quizNext" type="button" disabled>Next</button>
+          </footer>
+        </section>
+      </div>
+
+      <div class="quiz-view hidden" id="quizResult">
+        <section class="panel-box result-head">
+          <div class="result-title-row">
+            <h2 class="panel-title">Quiz complete</h2>
+            <div class="seg" role="group" aria-label="Filter review">
+              <button class="seg-btn" id="filterAll" type="button" aria-pressed="true">All</button>
+              <button class="seg-btn" id="filterIncorrect" type="button" aria-pressed="false">Incorrect</button>
+            </div>
+          </div>
+          <p class="result-score mono" id="score"></p>
+          <div class="result-facts">
+            <div><span class="label">Correct</span><span class="mono" id="resultCorrect">0</span></div>
+            <div><span class="label">Incorrect</span><span class="mono" id="resultIncorrect">0</span></div>
+            <div><span class="label">Unanswered</span><span class="mono" id="resultSkipped">0</span></div>
+          </div>
+          <div class="result-rail" id="resultRail" role="group" aria-label="Jump to a reviewed question"></div>
+        </section>
+        <div class="review-list" id="review"></div>
+        <button class="btn btn--primary" id="againBtn" type="button">New quiz</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="dialog-backdrop hidden" id="shortcutsDialog">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+    <div class="dialog-head">
+      <h2 class="panel-title" id="shortcutsTitle">Keyboard shortcuts</h2>
+      <button class="icon-btn" id="shortcutsClose" type="button" aria-label="Close shortcuts">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <dl class="shortcuts-list">
+      <div><dt><kbd class="kbd">A–D</kbd><kbd class="kbd">1–4</kbd></dt><dd>Answer the active question</dd></div>
+      <div><dt><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd></dt><dd>Previous / next question</dd></div>
+      <div><dt><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd></dt><dd>Previous / next topic</dd></div>
+      <div><dt><kbd class="kbd">Space</kbd></dt><dd>Pause or resume practice time</dd></div>
+      <div><dt><kbd class="kbd">?</kbd></dt><dd>Open keyboard shortcuts</dd></div>
+      <div><dt><kbd class="kbd">Esc</kbd></dt><dd>Close dialog</dd></div>
+    </dl>
+  </div>
+</div>
+
+<p class="visually-hidden" id="srStatus" role="status" aria-live="polite"></p>
+
+<script src="vendor/lucide.min.js" defer></script>
+<script src="questions.js" defer></script>
+<script src="js/utils.js" defer></script>
+<script src="js/components.js" defer></script>
+<script src="js/store.js" defer></script>
+<script src="js/practice.js" defer></script>
+<script src="js/quiz.js" defer></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>
